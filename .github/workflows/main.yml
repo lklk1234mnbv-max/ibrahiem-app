@@ -12,8 +12,7 @@ jobs:
         run: |
           unzip -o *.zip -d temp_extract
           FOLDER=$(find temp_extract -type d -name "android-template" | head -n 1)
-          cp -r "$FOLDER"/. .
-          cp -r "$FOLDER"/.* . 2>/dev/null || true
+          cp -r "$FOLDER"/* .
           rm -rf temp_extract *.zip
       - name: Commit extracted files
         run: |
