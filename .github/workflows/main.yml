@@ -1,0 +1,24 @@
+name: Extract Project
+on:
+  workflow_dispatch:
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip and move android-template
+        run: |
+          unzip -o *.zip -d temp_extract
+          FOLDER=$(find temp_extract -type d -name "android-template" | head -n 1)
+          cp -r "$FOLDER"/. .
+          cp -r "$FOLDER"/.* . 2>/dev/null || true
+          rm -rf temp_extract *.zip
+      - name: Commit extracted files
+        run: |
+          git config user.name "GitHub Action"
+          git config user.email "action@github.com"
+          git add -A
+          git commit -m "Extract android-template"
+          git push
