@@ -1,0 +1,7 @@
+<resources>
+    <style name="Theme.GX6605S" parent="Theme.AppCompat.NoActionBar">
+        <item name="android:windowBackground">#1b2026</item>
+        <item name="android:statusBarColor">#1b2129</item>
+        <item name="android:navigationBarColor">#1b2129</item>
+    </style>
+</resources>
